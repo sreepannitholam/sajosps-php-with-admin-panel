@@ -1,0 +1,6 @@
+# Local credentials / overrides
+includes/config.local.php
+
+# Files uploaded through the admin panel
+uploads/*/*
+!uploads/*/.gitkeep

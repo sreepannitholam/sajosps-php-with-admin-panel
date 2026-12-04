@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 700" width="500" height="700" role="img" aria-label="No cover image">
+  <rect width="500" height="700" fill="#17253b"/>
+  <rect x="30" y="30" width="440" height="640" fill="none" stroke="#42a5f5" stroke-width="2" opacity=".5"/>
+  <text x="250" y="300" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="64" fill="#e53935">Sajosps</text>
+  <text x="250" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#c9d4e3">South Asian Journal of</text>
+  <text x="250" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#c9d4e3">Socio-Political Studies</text>
+  <text x="250" y="600" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#7f93ad">Cover image not available</text>
+</svg>

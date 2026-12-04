@@ -1,0 +1,2 @@
+# Application code – never served directly (also enforced in the root .htaccess).
+Require all denied

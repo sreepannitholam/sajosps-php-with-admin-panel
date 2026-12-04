@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# SAJOSPS – Apache configuration (front controller + hardening)
+# ---------------------------------------------------------------------------
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If the app lives in a sub-folder and clean URLs give 404s, set this to
+    # that folder, e.g.  RewriteBase /sajosps_php/
+    # RewriteBase /
+
+    # Force HTTPS in production (uncomment once an SSL certificate is installed)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Internal folders and dot-files are never served
+    RewriteRule ^(includes|pages|database)(/|$) - [F,L]
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Serve real files and folders (assets, media, uploads, /admin) directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else goes to the front controller (clean URLs + old *.html redirects)
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Block direct access to sensitive file types anywhere in the tree
+<FilesMatch "(?i)\.(sql|md|log|ini|bak|sh|dist|lock|json|zip)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
